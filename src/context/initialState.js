@@ -1,0 +1,17 @@
+export const initialState = {
+  title: '',
+  description: '',
+  projectTitle: '',
+  type: '',
+  dominant_core: '',
+  mode: 'digital',
+  location: '',
+  reward: { currency: 'USD', amount: '', winners: 1 },
+  timeline: { expiration_date: '', estimated_completion: { days: 0, hours: 0, minutes: 0 } },
+  hasImpactCertificate: false,
+  impactBriefMessage: '',
+  sdgs: [],
+  has_backer: false,
+  backer: { name: '', logo: '', message: '' },
+  terms_accepted: false,
+}

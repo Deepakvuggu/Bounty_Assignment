@@ -151,8 +151,7 @@ npm run preview
 netlify deploy --prod
 ```
 
-or  
-Drag & drop the **dist/** folder in Netlify UI.
+Live deployed Link - https://bountycreation.netlify.app/
 
 ---
 

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Add Bounty Wizard — Vite + React + Tailwind
 
 This is a ready-to-run starter project for the **Add Bounty Wizard** assignment.
@@ -23,3 +24,6 @@ npm run dev
 - Submission simulates a server request using `setTimeout` and then shows a confirmation and result page.
 
 If you want the project adjusted (more components split, additional validation messages, or a zip with `node_modules` included), tell me which one.
+=======
+# Bounty_Assignment
+>>>>>>> 349e773f051bf2574a529852d48eb27ff1fa7c20

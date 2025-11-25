@@ -158,7 +158,7 @@ npm run preview
 netlify deploy --prod
 ```
 
-Live deployed Link - https://bountycreation.netlify.app/
+Live deployed Link - https://bountycreationproject.netlify.app/
 
 ---
 

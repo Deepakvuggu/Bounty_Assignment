@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useWizard } from "../../context/WizardContext";
+import Button from "../UI/Button";
 
 export default function StepNavigation({ step, setStep, validators, onSubmit }) {
   const { state } = useWizard();
@@ -9,22 +10,19 @@ export default function StepNavigation({ step, setStep, validators, onSubmit }) 
   const handleNext = () => {
     const validationErrors = validators[step - 1]();
 
-    // If errors exist → stop & show alert
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      alert(Object.values(validationErrors)[0]); // show first error
+      alert(Object.values(validationErrors)[0]);
       return;
     }
 
     setErrors({});
 
-    // Move to next step
     if (step < 3) {
       setStep(step + 1);
       return;
     }
 
-    // Final step → Submit
     const payload = buildPayload(state);
     setTimeout(() => {
       onSubmit && onSubmit(payload);
@@ -40,31 +38,26 @@ export default function StepNavigation({ step, setStep, validators, onSubmit }) 
       {/* Back Button */}
       <div>
         {step > 1 && (
-          <button
-            onClick={handleBack}
-            className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition"
-          >
+          <Button variant="outline" onClick={handleBack}>
             Back
-          </button>
+          </Button>
         )}
       </div>
 
       {/* Next / Submit Button */}
       <div>
         {step < 3 ? (
-          <button
-            onClick={handleNext}
-            className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-          >
+          <Button variant="primary" onClick={handleNext}>
             Next
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button
+            variant="primary"
+            className="bg-green-600 hover:bg-green-700"
             onClick={handleNext}
-            className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
           >
             Create Bounty
-          </button>
+          </Button>
         )}
       </div>
     </div>

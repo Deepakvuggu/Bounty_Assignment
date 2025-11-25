@@ -70,6 +70,12 @@ src/
 │         └── Step3Backer/
 │               └── Step3Backer.jsx
 │
+├── ui/
+│   ├── Input.jsx
+│   ├── Button.jsx
+│   ├── Dropdown.jsx
+│   └── Toggle.jsx
+│
 ├── context/
 │     ├── initialState.js
 │     └── WizardContext.jsx
@@ -84,6 +90,7 @@ src/
 ├── App.jsx
 ├── main.jsx
 └── index.css
+
 ```
 
 ### 📘 Explanation of Key Folders

@@ -1,6 +1,8 @@
 import React from "react";
 import { useWizard } from "../../../context/WizardContext";
 
+import Toggle from "../../UI/Toggle";
+
 const TYPE_OPTIONS = ["Content", "Design", "Development", "Marketing", "Other"];
 const CORE_OPTIONS = ["Water", "Earth", "Social", "Energy"];
 
@@ -22,12 +24,13 @@ export default function Step1Basic() {
       <header>
         <h2 className="text-xl font-semibold text-gray-800">Basic Details</h2>
         <p className="text-sm text-gray-500 mt-1">
-          Fill in the required information about the bounty 
+          Fill in the required information about the bounty
         </p>
       </header>
 
       {/* Form Card */}
       <div className="bg-white border rounded-lg p-6 space-y-6">
+
         {/* Title */}
         <div>
           <label className="block text-sm font-medium text-gray-700">
@@ -64,6 +67,7 @@ export default function Step1Basic() {
 
         {/* 3-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
           {/* Type */}
           <div>
             <label className="block text-sm font-medium text-gray-700">
@@ -104,34 +108,36 @@ export default function Step1Basic() {
             </select>
           </div>
 
-          {/* Mode */}
+          {/* Mode – USING TOGGLE COMPONENT */}
           <div>
             <label className="block text-sm font-medium text-gray-700">
               Bounty Mode
             </label>
 
             <div className="flex items-center space-x-6 mt-2">
+
               {/* Digital */}
               <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
-                <input
-                  type="radio"
+                <Toggle
                   checked={state.mode === "digital"}
-                  onChange={() => updateField("mode", "digital")}
-                  className="accent-gray-700"
+                  onChange={(checked) =>
+                    updateField("mode", checked ? "digital" : "physical")
+                  }
                 />
                 Digital
               </label>
 
               {/* Physical */}
               <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
-                <input
-                  type="radio"
+                <Toggle
                   checked={state.mode === "physical"}
-                  onChange={() => updateField("mode", "physical")}
-                  className="accent-gray-700"
+                  onChange={(checked) =>
+                    updateField("mode", checked ? "physical" : "digital")
+                  }
                 />
                 Physical
               </label>
+
             </div>
           </div>
         </div>
